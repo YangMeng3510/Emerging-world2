@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="I'm a human - a deliberately impossible human verification experience." />
+    <title>I'm a human</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="grain" aria-hidden="true"></div>
+
+      <section class="screen screen-home is-active" data-screen="home" aria-labelledby="home-title">
+        <div class="home-mark" aria-hidden="true">01</div>
+        <div class="home-content">
+          <button class="human-check" type="button" data-action="start">
+            <span class="checkbox" aria-hidden="true"></span>
+            <span>I'm not a robot</span>
+            <span class="check-brand">human<br />check</span>
+          </button>
+        </div>
+        <p class="home-footer">Emerging world / 2026</p>
+      </section>
+
+      <section class="screen screen-captcha" data-screen="captcha" aria-labelledby="captcha-title" hidden>
+        <div class="captcha-wrap">
+          <div class="progress-line"><span data-progress></span></div>
+          <p class="eyebrow">Human verification <span data-attempt-label>01 / 02</span></p>
+          <h2 id="captcha-title">Select every square<br />with a <strong data-target>stop sign</strong></h2>
+          <p class="captcha-note">Take your time. There is no correct answer.</p>
+          <div class="image-grid" data-grid aria-label="Image selection grid"></div>
+          <div class="captcha-actions">
+            <button class="refresh-button" type="button" data-action="refresh" aria-label="Refresh image">↻</button>
+            <button class="primary-button" type="button" data-action="verify">Verify <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-failed" data-screen="failed" aria-labelledby="failed-title" hidden>
+        <div class="failed-panel">
+          <div class="failed-symbol" aria-hidden="true">!</div>
+          <p class="failed-label">Human verification</p>
+          <h2 id="failed-title">Verification failed. Humanity unconfirmed.</h2>
+          <p class="failed-description">Please continue.</p>
+          <button class="continue-button" type="button" data-action="continue">Continue <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="screen screen-dialogue" data-screen="dialogue" aria-labelledby="dialogue-title" hidden>
+        <div class="dialogue-wrap">
+          <div class="dialogue-topline"><span>human / ai</span><span>03</span></div>
+          <div class="conversation" data-conversation>
+            <p class="message message-system">We are sorry to make you repeat the verification. This is necessary to prevent high-level AI assistants from impersonating humans.</p>
+            <h2 id="dialogue-title" class="opening-question">Why do you believe you are human rather than a robot?</h2>
+          </div>
+          <form class="message-form" data-message-form>
+            <label class="sr-only" for="message-input">Enter your answer</label>
+            <textarea id="message-input" rows="1" placeholder="Write your answer..." required></textarea>
+            <button class="send-button" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <p class="api-note">Gemini conversation · API connection pending</p>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
